@@ -480,9 +480,12 @@ const grava=()=>{try{localStorage.setItem('parma-plano',JSON.stringify(S));local
 const envia=async()=>{if(!NU.ok||NU.oc)return;NU.oc=1;try{while((S.t||0)>NU.bt){const t=S.t,j=JSON.stringify(S);est('salva');await NU.db.doc('planos/atual').set({j,t});if(t>NU.bt)NU.bt=t;grava()}est('ok')}catch{est('fora');clearTimeout(NU.rt);NU.rt=setTimeout(busca,8000)}NU.oc=0};
 const guarda=()=>{if((S.t||0)<=NU.bt)S.t=NU.bt+1;grava();if(NU.ok){est('salva');clearTimeout(NU.ti);NU.ti=setTimeout(envia,500)}};
 const redes=()=>{const a=document.activeElement;if(a?.matches?.('#tela input'))a.addEventListener('blur',()=>setTimeout(redes),{once:true});else{const y=scrollY;pinta();scrollTo(0,y)}};
+/* antes de qualquer gravação, o plano da versão antiga ganha cópia no aparelho e na nuvem */
+const guardaV1=async x=>{let y=null;try{y=JSON.parse(x.j)}catch{}if(y?.v!==1)return;try{if(!localStorage.getItem('parma-plano-v1'))localStorage.setItem('parma-plano-v1',x.j)}catch{}const d=NU.db.doc('planos/v1');if(!(await d.get()).exists)await d.set({j:x.j,t:x.t})};
 const recebe=async s=>{if(s.metadata?.fromCache)return;const x=s.exists?s.data():null;if(!x){NU.ok=1;NU.bt=0;return S.t?envia():est('ok')}
+ await guardaV1(x);
  if(x.t===S.t||x.t<=NU.bt){NU.ok=1;if(x.t>NU.bt)NU.bt=x.t;grava();return S.t>NU.bt?envia():est('ok')}
- let y=null,v1=null;try{y=JSON.parse(x.j)}catch{}if(!valido(y)){NU.ok=0;return est('velho')}if(y.v===1){v1=x.j;try{if(!localStorage.getItem('parma-plano-v1'))localStorage.setItem('parma-plano-v1',v1)}catch{}try{const d=NU.db.doc('planos/v1');if(!(await d.get()).exists)await d.set({j:v1,t:x.t})}catch{}}y=migra(y);semeia(y)
+ let y=null;try{y=JSON.parse(x.j)}catch{}if(!valido(y)){NU.ok=0;return est('velho')}y=migra(y);semeia(y)
  const suja=(S.t||0)>NU.bt;NU.ok=1;
  if(x.t>(S.t||0)){const v=JSON.stringify(S);H.length=0;if(suja){H.push(v);NU.db.doc('planos/anterior').set({j:v,t:S.t}).catch(()=>{})}S=y;S.t=x.t;NU.bt=x.t;grava();est('ok');redes();if(suja)aviso('Entrou o plano mais novo. Dá para desfazer.')}
  else{try{await NU.db.doc('planos/anterior').set({j:x.j,t:x.t})}catch{}NU.bt=x.t;envia()}};
@@ -771,7 +774,7 @@ let lg=innerWidth>=1000;addEventListener('resize',()=>{if(S&&lg!==(innerWidth>=1
 addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)&&!$('dl').open){e.preventDefault();procura()}});
 matchMedia('(prefers-color-scheme:light)').addEventListener('change',aplica);
 $('nav').innerHTML=Object.entries(TB_).map(([i,n])=>`<a href="#${i}">${ic(i)}<span>${n}</span></a>`).join('');$('bl0').innerHTML=ic('lupa');$('ba').innerHTML=ic('aj');$('df').innerHTML=ic('x');
-(async()=>{const le=c=>{try{return JSON.parse(localStorage.getItem(c))}catch{return null}};A=await fetch('dados.json?v=202612260316').then(r=>{if(!r.ok)throw 0;return r.json()});for(const p of A)D[p.i]=p;const l=le('parma-plano'),u=le('parma-telas'),j=le('parma-ajustes2');if(j)AJ=j;aplica();
+(async()=>{const le=c=>{try{return JSON.parse(localStorage.getItem(c))}catch{return null}};A=await fetch('dados.json?v=202612260319').then(r=>{if(!r.ok)throw 0;return r.json()});for(const p of A)D[p.i]=p;const l=le('parma-plano'),u=le('parma-telas'),j=le('parma-ajustes2');if(j)AJ=j;aplica();
 K=(u?.Q?.v3&&u.K||[]).filter(f=>D[f]);if(u){Q={...Q,or:u.Q?.v3?u.Q.or:'',ov:u.Q?.ov||'',oh:u.Q?.oh||'',vw:u.Q?.vw||'c'};if(D[u.B?.f])B=u.B.md&&!['pa','ac','ab'].includes(u.B.md)?{...B,f:u.B.f,pos:u.B.pos}:{...B,...u.B,lim:20}}if(valido(l)&&l.v===1)try{if(!localStorage.getItem('parma-plano-v1'))localStorage.setItem('parma-plano-v1',JSON.stringify(l))}catch{}S=valido(l)?migra(l):novo();rota();bd().then(b=>{const q=b.transaction('i').objectStore('i').get('img');q.onsuccess=()=>{if(q.result){const x=JSON.parse(q.result);Object.assign(IMG.ps,x.ps);Object.assign(IMG.pl,x.pl);pinta()}}}).catch(()=>{});nuvem();if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})})().catch(()=>{$('tela').innerHTML='<p class="c">Não consegui carregar os dados. Recarregue a página.</p>'});
 
 }
