@@ -1,0 +1,1 @@
+{"name": "Simulador do Parma", "short_name": "Parma", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#13151b", "theme_color": "#1b1e26", "icons": [{"src": "icone.svg", "sizes": "any", "type": "image/svg+xml"}]}
