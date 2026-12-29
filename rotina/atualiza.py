@@ -37,6 +37,7 @@ for d,n,de,pa,t,v in sorted(L.get('transf',[]),key=lambda x:x[0]):
     if not p:continue
     if p['t'] not in (de,pa):er.append(f'{n}: está no {p["t"]}, não no {de}')
     p['t']=pa
+    if pa not in FORA:p.pop('lv',None)
     if t!='EMPRESTIMO' and v:
         h=[d[:10],v,TP[t],pa]
         if h not in p.get('h',[]):p['h']=([h]+p.get('h',[]))[:5];mu.append(f'venda {p["n"]} {v}k {de} -> {pa}')
@@ -63,7 +64,7 @@ E={}
 for n,v in L.get('elenco',{}).items():
     p=acha(n)
     if p:
-        E[p['i']]=v;p['t']='Parma'
+        E[p['i']]=v;p['t']='Parma';p.pop('lv',None)
         if p['ps']!=v:mu.append(f'elenco {p["n"]} {p["ps"]} -> {v}');p['ps']=v
 if E:
     for p in A:
