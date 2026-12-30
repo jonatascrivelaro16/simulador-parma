@@ -572,7 +572,7 @@ const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 /* ---------- estado, versão 2 ----------
    real: o que está no painel. cen: cenários, cada um com negócios, passes que você pretende pôr, escalação e base.
    S.neg, S.sl, S.form, S.lei, S.el e S.caixa são atalhos para o cenário aberto; não vão para o arquivo salvo. */
-const LIDO='2026-12-29T14:05-03:00',P25={2256:250,45339:50,20218:50,76695:5,24047:25,42821:20,29691:20,6893:0,66996:0,17844:0,26620:0},CX='BEPNKKCOedhWBPwk+3JTkCM0E/TzQuCFSqcVDQWMD0WZ6ZxHqRgIu36aHLCRe6eYIWHSXIusNsA79+fxRXuqFrk=.ybai73nHfhqbyi82.aNB2AW9D1FhW+Fe9wk7nJgTxguKj/rXFpOx0v6hpz8rhIC/Y0hnGNzBr7dLxXcoTMwe5in0dUaMV';
+const LIDO='2026-12-30T13:46-03:00',P25={76695:5,24047:25,29691:45,20218:50,45339:50,42821:20,66996:15,6893:20,2256:250,26620:60},CX='BAJ39Rm/dGokNqGZR/McW6aYdv1JB/jqfu8qQs5Ku5NxV94YMNfrGe9s+3j65//OeMPaKlUxWu0KiesYM3DeC0k=.9GyZgUtu0p/fQzgM.gXE9NrVqBoauf65huNO8/ZuXEZUUWie+LdHYP/Hu7z4vLE4T96Rch2OeHzuitx/YK6XrE1qltxRpC0Ru';
 /* caixa da leitura, cifrado: só o código do link abre. A chave pública abaixo serve só para cifrar. */
 const CXP={x:'OvOgA83e5ehHGW_wjBnHDGo-g7dAdFZL0VNTgjuiznI',y:'bBu2tS2CopM9VQixFX06SAv0cFYsNdnmsuUgYQBzgxI'};let CXR=null;
 const cenV=(n,id)=>({id,n,neg:[],pm:{},sl:{},form:'4-1-2-1-2',base:{ja:0,m:'auto',n:0}});
@@ -1595,7 +1595,7 @@ let lg=innerWidth>=1000;addEventListener('resize',()=>{if(S&&lg!==(innerWidth>=1
 addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)&&!$('dl').open){e.preventDefault();procura()}});
 matchMedia('(prefers-color-scheme:light)').addEventListener('change',aplica);
 casca();$('mn0').innerHTML=$('rec').innerHTML=ic('menu');$('bl0').innerHTML=ic('lupa');$('ba').innerHTML=ic('aj');$('df').innerHTML=ic('x');
-(async()=>{const le=c=>{try{return JSON.parse(localStorage.getItem(c))}catch{return null}};A=await fetch('dados.json?v=202612301312').then(r=>{if(!r.ok)throw 0;return r.json()});for(const p of A)D[p.i]=p;await abreCx().catch(()=>{});const l=le('parma-plano'),u=le('parma-telas'),j=le('parma-ajustes2');if(j)AJ=j;if(!AJ.v4){AJ.t='noite';AJ.v4=1;try{localStorage.setItem('parma-ajustes2',JSON.stringify(AJ))}catch{}};aplica();
+(async()=>{const le=c=>{try{return JSON.parse(localStorage.getItem(c))}catch{return null}};A=await fetch('dados.json?v=202612301351').then(r=>{if(!r.ok)throw 0;return r.json()});for(const p of A)D[p.i]=p;await abreCx().catch(()=>{});const l=le('parma-plano'),u=le('parma-telas'),j=le('parma-ajustes2');if(j)AJ=j;if(!AJ.v4){AJ.t='noite';AJ.v4=1;try{localStorage.setItem('parma-ajustes2',JSON.stringify(AJ))}catch{}};aplica();
 K=(u?.Q?.v3&&u.K||[]).filter(f=>D[f]);if(u){Q={...Q,or:u.Q?.v3?u.Q.or:'',ov:u.Q?.ov||'',oh:u.Q?.oh||'',vw:u.Q?.vw||'c'};if(D[u.B?.f])B=u.B.md&&!['pa','ac','ab'].includes(u.B.md)?{...B,f:u.B.f,pos:u.B.pos}:{...B,...u.B,lim:20}}if(valido(l)&&l.v===1)try{if(!localStorage.getItem('parma-plano-v1'))localStorage.setItem('parma-plano-v1',JSON.stringify(l))}catch{}S=valido(l)?acerta(migra(l)):novo();rota();bd().then(b=>{const q=b.transaction('i').objectStore('i').get('img');q.onsuccess=()=>{if(q.result){const x=JSON.parse(q.result);Object.assign(IMG.ps,x.ps);Object.assign(IMG.pl,x.pl);pinta()}}}).catch(()=>{});nuvem();if('serviceWorker'in navigator&&location.protocol==='https:')atualiza_()})().catch(()=>{$('tela').innerHTML='<p class="c">Não consegui carregar os dados. Recarregue a página.</p>'});
 
 }
